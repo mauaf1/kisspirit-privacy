@@ -50,6 +50,9 @@ Kontakt om privatliv: <a href="mailto:kisspirits@gmail.com">kisspirits@gmail.com
   <li><b>Dit udseende</b> (kropsbygning, stil, skæg, tatoveringer). Det bruges kun til at se, om du passer til det, andre finder tiltrækkende, og vises aldrig for nogen.</li>
   <li><b>Dine svar på de tre test:</b> om dig selv, din personlighed og hvad du leder efter i en partner, herunder hvad du finder tiltrækkende, dine dealbreakers, aldersgrænser og hvor langt du vil rejse.</li>
   <li><b>Dine valg om match</b> ("Jeg vil gerne mødes", "Ikke noget for mig", "Fjern for altid") og de match, appen har beregnet for dig.</li>
+  <li><b>Dine beskeder</b> i chatten med dem, I begge har sagt ja til, og hvornår du sidst har læst hver chat.</li>
+  <li><b>Blokeringer og anmeldelser</b>, du laver: hvem, hvorfor og det, du skriver i anmeldelsen.</li>
+  <li><b>Notifikationer</b>, hvis du slår dem til: en push-adresse til din telefon (et "token") og appens sprog.</li>
   <li><b>Tekniske oplysninger:</b> når appen tjekker efter opdateringer, sendes appversion, enhedstype og din IP-adresse. Din login-session gemmes på din telefon.</li>
 </ul>
 <p><b>Billeder</b> gemmes i øjeblikket kun på din telefon og sendes ikke til vores server.</p>
@@ -65,7 +68,9 @@ Kontakt om privatliv: <a href="mailto:kisspirits@gmail.com">kisspirits@gmail.com
 <ul>
   <li>At logge dig ind og gemme din profil og dine svar.</li>
   <li>At finde de få personer, der passer godt til dig, og som du passer godt til. Det beregnes automatisk ud fra jeres svar, to personer ad gangen. Vi rangerer aldrig folk efter popularitet, og der bruges ingen kunstig intelligens.</li>
-  <li>At vise forslag til en første besked, når I begge har sagt ja.</li>
+  <li>At vise forslag til en første besked, når I begge har sagt ja, og at lade jer skrive sammen.</li>
+  <li>At give dig besked om et nyt match, når et match bliver gensidigt, og når du får en besked, hvis du har slået notifikationer til. En notifikation nævner fornavnet på den, det handler om (fx "Anna har skrevet til dig"), men indeholder aldrig beskedtekst eller andet fra en profil.</li>
+  <li>At beskytte brugerne: blokeringer skjuler jer for hinanden, og anmeldelser bliver læst af Magnus Møller, som kan lukke en konto.</li>
 </ul>
 <p>Vi sælger ikke dine oplysninger, viser ikke reklamer og bruger ingen analyse- eller sporingsværktøjer.</p>
 
@@ -73,24 +78,28 @@ Kontakt om privatliv: <a href="mailto:kisspirits@gmail.com">kisspirits@gmail.com
 <ul>
   <li>Din konto, profil og dine svar behandles, fordi det er nødvendigt for at levere den tjeneste, du har bedt om (databeskyttelsesforordningens artikel 6, stk. 1, litra b).</li>
   <li>Særligt følsomme oplysninger behandles kun med dit udtrykkelige samtykke (artikel 9, stk. 2, litra a). Du kan altid trække det tilbage ved at skrive til os eller ved at slette din konto; så slettes de svar.</li>
+  <li>Beskeder og notifikationer er en del af tjenesten (artikel 6, stk. 1, litra b). Notifikationer sendes kun, hvis du har givet telefonen lov.</li>
+  <li>Blokeringer og anmeldelser behandles for at holde brugerne trygge (vores legitime interesse, artikel 6, stk. 1, litra f).</li>
   <li>Tekniske oplysninger om opdateringer behandles for at holde appen sikker og fungerende (vores legitime interesse, artikel 6, stk. 1, litra f).</li>
 </ul>
 
 <h3>Hvem kan se hvad?</h3>
 <p>Kun de personer, appen har fundet som et match for dig, kan se dele af din profil: fornavn, alder, område, sprog, højde, uddannelse, job, hvor du kommer fra, din tekst, dine billeder, hvor godt I passer sammen (med ord, ikke tal), om du gerne vil mødes, og svar, I har givet ens, hvis I begge har valgt at dele det emne.</p>
+<p>Dine beskeder kan kun læses af dig og den, du skriver med. Blokerer en af jer den anden, eller fjernes matchet, kan ingen af jer se chatten mere. Den, du blokerer eller anmelder, får ikke at vide, at det var dig.</p>
 <p>Ingen andre brugere ser nogensinde din fødselsdato, e-mail, dit udseende, hvad du accepterer i en partner, dine dealbreakers, dine private svar eller nogen beregnede tal.</p>
 
 <h3>Hvor opbevares oplysningerne?</h3>
 <ul>
   <li><b>Supabase</b>: database og login. Data opbevares i EU (Irland).</li>
   <li><b>Brevo</b> (Frankrig, EU): sender e-mails med login-koder. Får kun din e-mailadresse.</li>
-  <li><b>Expo</b> (USA): leverer app-opdateringer. Får kun de tekniske oplysninger nævnt ovenfor, aldrig din profil eller dine svar.</li>
+  <li><b>Expo</b> (USA): leverer app-opdateringer og sender notifikationer videre. Får de tekniske oplysninger nævnt ovenfor, din telefons push-adresse og notifikationens tekst (med fornavnet på den, det handler om), aldrig resten af en profil, svar eller beskeder.</li>
+  <li><b>Google</b> (Firebase Cloud Messaging) og <b>Apple</b> (Apple Push Notification service): bringer notifikationer frem til din telefon. De får push-adressen og notifikationens tekst.</li>
   <li><b>Google Play</b>: distribuerer appen efter Googles egne vilkår og privatlivspolitik.</li>
 </ul>
 <p>Disse leverandører behandler kun oplysningerne efter vores instrukser. Forbindelsen mellem appen og serveren er krypteret, og databasen sikrer, at hver bruger kun kan læse sine egne oplysninger.</p>
 
 <h3>Hvor længe gemmer vi oplysningerne?</h3>
-<p>Så længe du har en konto. Når du sletter din konto i appen (Indstillinger → Slet konto), slettes din profil, dine svar, samtykker, valg og match fra serveren med det samme. Logger du ud, fjernes dine oplysninger fra telefonen. Sådan sletter du din konto eller nogle af dine data, også uden appen: <a href="slet-konto/">Slet din konto</a>.</p>
+<p>Så længe du har en konto. Beskeder gemmes, indtil en af jer sletter sin konto; efter en blokering eller et fjernet match kan ingen af jer se dem. Push-adressen slettes, når du logger ud, eller når appen er afinstalleret. Når du sletter din konto i appen (Indstillinger → Slet konto), slettes din profil, dine svar, samtykker, valg, match, beskeder, blokeringer og anmeldelser fra serveren med det samme. Logger du ud, fjernes dine oplysninger fra telefonen. Sådan sletter du din konto eller nogle af dine data, også uden appen: <a href="slet-konto/">Slet din konto</a>.</p>
 
 <h3>Dine rettigheder</h3>
 <p>Du har ret til at få indsigt i dine oplysninger, få dem rettet eller slettet, begrænse eller gøre indsigelse mod behandlingen, få dem udleveret (dataportabilitet) og til at trække et samtykke tilbage. Skriv til <a href="mailto:kisspirits@gmail.com">kisspirits@gmail.com</a>. Du kan også klage til Datatilsynet: <a href="https://www.datatilsynet.dk">datatilsynet.dk</a>.</p>
@@ -121,6 +130,9 @@ Privacy contact: <a href="mailto:kisspirits@gmail.com">kisspirits@gmail.com</a><
   <li><b>Your look</b> (build, style, facial hair, tattoos). Used only to check whether you fit what others find attractive; never shown to anyone.</li>
   <li><b>Your answers to the three tests:</b> about you, your personality and what you're looking for in a partner, including what attracts you, your dealbreakers, age range and travel distance.</li>
   <li><b>Your match decisions</b> ("I'd like to meet", "Not for me", "Remove for good") and the matches the app has worked out for you.</li>
+  <li><b>Your messages</b> in chats with people you both said yes to, and when you last read each chat.</li>
+  <li><b>Blocks and reports</b> you make: who, why, and what you write in a report.</li>
+  <li><b>Notifications</b>, if you turn them on: a push address for your phone (a "token") and the app's language.</li>
   <li><b>Technical data:</b> when the app checks for updates it sends the app version, device type and your IP address. Your sign-in session is kept on your phone.</li>
 </ul>
 <p><b>Photos</b> are currently kept only on your phone and are not sent to our server.</p>
@@ -135,7 +147,9 @@ Privacy contact: <a href="mailto:kisspirits@gmail.com">kisspirits@gmail.com</a><
 <ul>
   <li>Signing you in and saving your profile and answers.</li>
   <li>Finding the few people who fit you well and whom you fit well, worked out automatically from your answers, one pair at a time. We never rank people by popularity, and no artificial intelligence is used.</li>
-  <li>Suggesting a first message once you both said yes.</li>
+  <li>Suggesting a first message once you both said yes, and letting you chat.</li>
+  <li>Telling you about a new match, a match that becomes mutual and a new message, if you turned notifications on. A notification names the person it's about by first name (e.g. "Anna sent you a message"), but never contains message text or anything else from a profile.</li>
+  <li>Keeping people safe: blocks hide you from each other, and reports are read by Magnus Møller, who can close an account.</li>
 </ul>
 <p>We don't sell your data, show ads, or use analytics or tracking tools.</p>
 
@@ -143,24 +157,28 @@ Privacy contact: <a href="mailto:kisspirits@gmail.com">kisspirits@gmail.com</a><
 <ul>
   <li>Your account, profile and answers: necessary to provide the service you asked for (GDPR Article 6(1)(b)).</li>
   <li>Special category data: only with your explicit consent (Article 9(2)(a)), which you can withdraw at any time by emailing us or by deleting your account; those answers are then deleted.</li>
+  <li>Messages and notifications: part of the service (Article 6(1)(b)). Notifications are only sent if you allowed them on your phone.</li>
+  <li>Blocks and reports: our legitimate interest in keeping people safe (Article 6(1)(f)).</li>
   <li>Technical update data: our legitimate interest in keeping the app secure and working (Article 6(1)(f)).</li>
 </ul>
 
 <h3>Who sees what</h3>
 <p>Only people the app found as a match for you can see parts of your profile: first name, age, area, languages, height, education, job, where you're from, your bio, your photos, how well you fit (in words, not numbers), whether you'd like to meet, and answers you both gave the same, if you both chose to share that topic.</p>
+<p>Your messages can be read only by you and the person you're chatting with. If either of you blocks the other, or the match is removed, neither of you can see the chat any more. The person you block or report isn't told it was you.</p>
 <p>No other user ever sees your date of birth, email, your look, what you accept in a partner, your dealbreakers, your private answers or any computed numbers.</p>
 
 <h3>Where it is stored</h3>
 <ul>
   <li><b>Supabase</b>: database and sign-in, with data stored in the EU (Ireland).</li>
   <li><b>Brevo</b> (France, EU): sends the sign-in code emails; receives only your email address.</li>
-  <li><b>Expo</b> (USA): delivers app updates; receives only the technical data above, never your profile or answers.</li>
+  <li><b>Expo</b> (USA): delivers app updates and passes notifications on; receives the technical data above, your phone's push address and the notification's text (with the first name of the person it's about), never the rest of a profile, answers or messages.</li>
+  <li><b>Google</b> (Firebase Cloud Messaging) and <b>Apple</b> (Apple Push Notification service): deliver notifications to your phone; they receive the push address and the notification's text.</li>
   <li><b>Google Play</b>: distributes the app under Google's own terms and privacy policy.</li>
 </ul>
 <p>These providers process the data only on our instructions. The connection between the app and the server is encrypted, and the database makes sure each user can read only their own data.</p>
 
 <h3>How long we keep it</h3>
-<p>For as long as you have an account. When you delete your account in the app (Settings → Delete account), your profile, answers, consents, decisions and matches are deleted from the server straight away. Signing out removes your data from the phone. How to delete your account or some of your data, also without the app: <a href="slet-konto/#en">Delete your account</a>.</p>
+<p>For as long as you have an account. Messages are kept until one of you deletes their account; after a block or a removed match, neither of you can see them. The push address is deleted when you sign out or the app is uninstalled. When you delete your account in the app (Settings → Delete account), your profile, answers, consents, decisions, matches, messages, blocks and reports are deleted from the server straight away. Signing out removes your data from the phone. How to delete your account or some of your data, also without the app: <a href="slet-konto/#en">Delete your account</a>.</p>
 
 <h3>Your rights</h3>
 <p>You can ask to see, correct or delete your data, restrict or object to its use, receive it in a portable format, and withdraw consent. Write to <a href="mailto:kisspirits@gmail.com">kisspirits@gmail.com</a>. You can also complain to the Danish Data Protection Agency: <a href="https://www.datatilsynet.dk">datatilsynet.dk</a>.</p>
